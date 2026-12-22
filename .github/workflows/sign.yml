@@ -1,0 +1,26 @@
+name: sign
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "unsigned/**"
+jobs:
+  sign:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign shortcuts
+        run: |
+          mkdir -p signed
+          which shortcuts || ls /usr/bin | grep -i short || true
+          for f in unsigned/*.shortcut; do
+            out="signed/$(basename "$f")"
+            echo "== $f"
+            shortcuts sign --mode anyone --input "$f" --output "$out" && ls -l "$out" || echo "FAILED $f"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signed-shortcuts
+          path: signed/
+          if-no-files-found: warn
