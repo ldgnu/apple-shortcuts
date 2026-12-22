@@ -6,7 +6,7 @@ on:
       - "unsigned/**"
 jobs:
   sign:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Sign shortcuts
