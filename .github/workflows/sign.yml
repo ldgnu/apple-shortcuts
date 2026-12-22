@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "unsigned/**"
+      - ".github/workflows/**"
 jobs:
   sign:
     runs-on: macos-latest
